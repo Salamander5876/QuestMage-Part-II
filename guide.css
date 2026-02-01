@@ -1,0 +1,457 @@
+/* --- Переменные и Базовые настройки --- */
+:root {
+    --bg-main: #09090b;       /* Глубокий черный фон */
+    --bg-card: #121214;       /* Фон карточек */
+    --bg-card-hover: #1a1a1e; /* Фон карточек при наведении */
+    
+    --accent-primary: #6e56cf;   /* Основной фиолетовый акцент */
+    --accent-secondary: #3b82f6; /* Вторичный синий акцент */
+    --accent-gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    
+    --text-bright: #ffffff;
+    --text-muted: #a1a1aa;
+    
+    --danger-color: #ef4444;
+    --success-color: #22c55e;
+    --code-bg: #1e1e20;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-bright);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding-bottom: 100px;
+    line-height: 1.6;
+    /* Тонкий паттерн на фоне для текстуры */
+    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    overflow-x: hidden; /* Скрываем горизонтальную прокрутку от свечения */
+}
+
+/* Контейнер для центрирования */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Фоновые свечения (Ambient Glow) --- */
+.ambient-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+}
+.top-glow {
+    top: -300px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-gradient);
+}
+.bottom-glow {
+    bottom: -300px;
+    right: -100px;
+    background: var(--accent-primary);
+    opacity: 0.1;
+}
+
+/* --- ХЕДЕР --- */
+header {
+    padding: 80px 0 60px;
+    text-align: center;
+}
+
+.badge-container { display: flex; justify-content: center; margin-bottom: 16px; }
+.badge {
+    background: rgba(110, 86, 207, 0.2); /* Полупрозрачный фиолетовый */
+    color: #a78bfa;
+    border: 1px solid rgba(110, 86, 207, 0.4);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(110, 86, 207, 0.2);
+}
+
+header h1 {
+    font-size: 3.5em;
+    font-weight: 900;
+    margin: 0 0 10px 0;
+    letter-spacing: -1px;
+}
+
+/* Градиентный текст */
+.brand-gradient {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.2em;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- КАРТОЧКИ (Общий стиль) --- */
+.card {
+    background-color: var(--bg-card);
+    border-radius: 24px; /* Сильное скругление */
+    padding: 40px;
+    margin-bottom: 32px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Очень тонкая рамка */
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5); /* Мягкая тень */
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    border-color: rgba(110, 86, 207, 0.3);
+    background-color: var(--bg-card-hover);
+    transform: translateY(-2px);
+}
+
+h2 {
+    font-size: 1.8em;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Номер шага в углу */
+.step-number, .step-indicator {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 4em;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03); /* Почти прозрачный */
+    user-select: none;
+    pointer-events: none;
+}
+.step-indicator { font-size: 3em; top: 30px; }
+
+/* --- ПРЕВЬЮ РЕЗУЛЬТАТА --- */
+.result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .result-card {
+        flex-direction: row; /* На больших экранах в ряд */
+        align-items: center;
+    }
+    .card-header-text { flex: 1; }
+    .image-wrapper { flex: 1.5; }
+}
+
+/* Градиентная рамка вокруг картинки */
+.gradient-border {
+    padding: 3px;
+    background: var(--accent-gradient);
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(110, 86, 207, 0.3); /* Свечение */
+}
+
+.preview-img {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--bg-main);
+}
+
+/* --- СПИСКИ ИНСТРУКЦИЙ --- */
+.instruction-list {
+    padding-left: 20px;
+}
+.instruction-list li {
+    margin-bottom: 12px;
+    color: var(--text-muted);
+}
+.instruction-list li strong {
+    color: var(--text-bright);
+}
+
+/* --- ТЕРМИНАЛ ДЛЯ КОДА --- */
+.code-terminal {
+    background: var(--code-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+    margin-top: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Заголовок терминала (как в macOS) */
+.terminal-header {
+    background: #27272a;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.terminal-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.close { background: #ff5f56; }
+.minimize { background: #ffbd2e; }
+.maximize { background: #27c93f; }
+
+.terminal-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85em;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Блок с кодом */
+pre {
+    margin: 0;
+    padding: 24px;
+    overflow-x: auto; /* Горизонтальный скролл если не влезает */
+}
+
+code {
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+/* Подсветка тегов и атрибутов (простая имитация) */
+code .tag { color: #3b82f6; }
+code .attr { color: #a78bfa; }
+code .string { color: #22c55e; }
+
+/* Инлайн код в тексте */
+p code, li code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9em;
+    color: var(--accent-secondary);
+}
+
+/* --- ОПАСНАЯ ЗОНА (Анти-клон) --- */
+.danger-zone {
+    border-color: rgba(239, 68, 68, 0.3); /* Красная рамка */
+    background: linear-gradient(to bottom right, rgba(239, 68, 68, 0.05), var(--bg-card));
+}
+
+.danger-zone h2 {
+    color: var(--danger-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.danger-text { color: var(--text-bright); font-size: 1.1em; }
+
+/* Добавляем красное свечение */
+.icon-glow::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 40px;
+    height: 40px;
+    background: var(--danger-color);
+    filter: blur(50px);
+    opacity: 0.4;
+    z-index: 0;
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+}
+
+.check-icon { font-size: 1.5em; }
+
+/* --- СДАЧА ПРОЕКТА --- */
+.submission-card h2 { color: var(--success-color); }
+.submission-steps { margin-bottom: 20px; }
+.submission-steps p { font-size: 1.1em; margin-bottom: 10px; color: var(--text-bright); }
+
+/* Имитация пути в терминале */
+.path-terminal {
+    background: #000;
+    border: 1px solid #333;
+    padding: 20px;
+    border-radius: 12px;
+    font-family: 'Fira Code', monospace;
+    color: var(--success-color);
+    word-break: break-all;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.path-prompt {
+    color: var(--text-muted);
+    user-select: none;
+}
+
+.warning-note {
+    margin-top: 20px;
+    color: var(--danger-color);
+    font-weight: 500;
+    text-align: center;
+}
+
+/* --- ФУТЕР --- */
+footer {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.9em;
+    margin-top: 80px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* --- СТИЛИ ДЛЯ ZOOM (УВЕЛИЧЕНИЕ) --- */
+
+/* Меняем курсор на картинке */
+.image-wrapper {
+    cursor: zoom-in;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+/* Подсказка "Нажми..." при наведении */
+.zoom-hint {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 10px;
+    z-index: 2;
+}
+
+.zoom-hint span {
+    color: white;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.image-wrapper:hover .zoom-hint {
+    opacity: 1;
+}
+
+/* --- САМО МОДАЛЬНОЕ ОКНО --- */
+.modal {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    z-index: 9999; /* Поверх всего */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(9, 9, 11, 0.0); /* Прозрачный старт */
+    backdrop-filter: blur(0px);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+    cursor: zoom-out;
+}
+
+/* Состояние когда окно открыто */
+.modal.show {
+    background-color: rgba(9, 9, 11, 0.9); /* Темный фон */
+    backdrop-filter: blur(10px); /* Размытие заднего плана */
+}
+
+/* Картинка внутри модалки */
+.modal-content {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 8px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+    
+    transform: scale(0.9);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Подпись внизу */
+#caption {
+    margin-top: 20px;
+    color: #ccc;
+    font-size: 1.2em;
+    font-family: 'Inter', sans-serif;
+    opacity: 0;
+    transition: opacity 0.3s 0.1s; /* Появляется чуть позже */
+}
+
+.modal.show #caption {
+    opacity: 1;
+}
+
+/* Кнопка закрытия (крестик) */
+.close-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--accent-secondary);
+}

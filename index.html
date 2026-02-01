@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практика: LEGO Store</title>
+    <link rel="stylesheet" href="guide.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="ambient-glow top-glow"></div>
+
+    <header>
+        <div class="container header-content">
+            <div class="badge-container">
+                 <span class="badge">ИСИП-24-2в</span>
+            </div>
+            <h1>Разработка <span class="brand-gradient">LEGO Store</span></h1>
+            <p class="subtitle">Пошаговое руководство. Не копируй бездумно — читай объяснения.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="card result-card">
+            <div class="card-header-text">
+                <h2>🎯 Что делаем?</h2>
+                <p>Верстаем интернет-магазин. Результат должен быть как на картинке.</p>
+            </div>
+            <div class="image-wrapper gradient-border" onclick="openModal()">
+                <div class="zoom-hint"><span>🔍 Нажми для увеличения</span></div>
+                <img src="Сайт.png" id="myImg" alt="Превью" class="preview-img">
+            </div>
+        </section>
+
+        <section class="card step-card">
+            <div class="step-indicator">00</div>
+            <h2>Старт</h2>
+            <ol class="instruction-list">
+                <li>Создай папку <code>lego-shop</code>.</li>
+                <li>Открой её в <strong>VS Code</strong>.</li>
+                <li>Создай файлы: <code>index.html</code> и <code>style.css</code>.</li>
+            </ol>
+        </section>
+
+        <section class="card step-card">
+            <div class="step-number">01</div>
+            <h2>HTML: Скелет страницы</h2>
+            
+            <div class="sub-step">
+                <h3>1. Базовая разметка</h3>
+                <p>Открой <code>index.html</code>. Любой сайт начинается с этого шаблона. Мы сразу подключаем файл стилей, чтобы потом не забыть.</p>
+                
+                <div class="code-terminal">
+                    <div class="terminal-header"><div class="terminal-title">index.html</div></div>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;LEGO Shop&lt;/title&gt;
+    &lt;!-- Эта строка связывает HTML и CSS --&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;!-- Весь наш контент будет ЗДЕСЬ --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="card step-card">
+            <div class="step-number">02</div>
+            <h2>HTML: Шапка и Классы</h2>
+
+            <div class="theory-block">
+                <div class="theory-title">💡 Что такое class?</div>
+                <div class="theory-text">
+                    Представьте, что <code>&lt;div&gt;</code> — это обычная картонная коробка. 
+                    <br>А <code>class="header"</code> — это надпись маркером на коробке: "ШАПКА".
+                    <br>Позже в CSS мы скажем: "Всё, на чем написано ШАПКА, покрась в красный". Без классов стили не поймут, что именно красить.
+                </div>
+            </div>
+
+            <div class="sub-step">
+                <h3>Добавляем Header</h3>
+                <p>Вставьте этот код внутрь тега <code>&lt;body&gt;</code>:</p>
+                
+                <div class="code-terminal">
+                    <div class="terminal-header"><div class="terminal-title">index.html</div></div>
+                    <pre><code>&lt;header class="header"&gt;
+    &lt;div class="logo"&gt;LEGO MARKET&lt;/div&gt;
+    &lt;nav&gt;
+        &lt;a href="#"&gt;Главная&lt;/a&gt;
+        &lt;a href="#"&gt;Каталог&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="card step-card">
+            <div class="step-number">03</div>
+            <h2>HTML: Товары и Карточки</h2>
+            
+            <div class="sub-step">
+                <h3>1. Основной блок</h3>
+                <p>После <code>&lt;/header&gt;</code> создаем основной блок <code>main</code> и заголовок.</p>
+                <div class="code-terminal">
+                    <pre><code>&lt;main&gt;
+    &lt;section class="hero"&gt;
+        &lt;h1&gt;Легендарные фигурки&lt;/h1&gt;
+    &lt;/section&gt;
+
+    &lt;div class="container"&gt;
+        &lt;h2&gt;Каталог&lt;/h2&gt;
+        
+        &lt;!-- Здесь будет сетка товаров --&gt;
+        &lt;div class="products-grid"&gt;
+            
+            &lt;!-- СЮДА ВСТАВЛЯТЬ КАРТОЧКИ --&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+                </div>
+            </div>
+
+            <div class="sub-step">
+                <h3>2. Создаем карточку товара</h3>
+                <p>Внутри блока <code>products-grid</code> (где комментарий) вставь код одной карточки:</p>
+                <div class="code-terminal">
+                    <pre><code>&lt;!-- Карточка товара --&gt;
+&lt;div class="card"&gt;
+    &lt;!-- Заглушка для картинки --&gt;
+    &lt;div class="image-box color-1"&gt;&lt;/div&gt; 
+    &lt;h3&gt;Дарт Вейдер&lt;/h3&gt;
+    &lt;p class="price"&gt;850 руб.&lt;/p&gt;
+    &lt;button&gt;Купить&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+                
+                <div class="theory-block" style="border-left-color: var(--success-color); background: rgba(34, 197, 94, 0.1);">
+                    <div class="theory-title" style="color: var(--success-color);">⚡ Задание</div>
+                    <div class="theory-text">
+                        У вас сейчас одна карточка. <strong>Скопируйте код карточки ещё 2 раза</strong>, чтобы получилось три товара. Поменяйте в копиях названия (например, "Гарри Поттер", "Бэтмен") и цены.
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-step">
+                <h3>3. Подвал</h3>
+                <p>В самом низу, перед закрывающим <code>&lt;/body&gt;</code>, добавь подвал:</p>
+                <div class="code-terminal">
+                    <pre><code>&lt;footer&gt;
+    &lt;p&gt;© 2026 Мой Магазин&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="card step-card">
+            <div class="step-number">04</div>
+            <h2>CSS: Наводим красоту</h2>
+            <p>Сейчас сайт выглядит криво. Открой <code>style.css</code>.</p>
+
+            <div class="sub-step">
+                <h3>1. Базовые настройки</h3>
+                <p>Убираем отступы по краям и задаем шрифт.</p>
+                <div class="code-terminal">
+                    <div class="terminal-header"><div class="terminal-title">style.css</div></div>
+                    <pre><code>* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    /* Это прижмет футер к низу экрана: */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="sub-step">
+                <h3>2. Шапка (Header)</h3>
+                <div class="theory-block">
+                    <div class="theory-title">🎨 Flexbox - это магия</div>
+                    <div class="theory-text">
+                        Свойство <code>display: flex</code> заставляет элементы встать в один ряд. 
+                        А <code>justify-content: space-between</code> расталкивает их по разным краям (логотип слева, меню справа).
+                    </div>
+                </div>
+                <div class="code-terminal">
+                    <pre><code>.header {
+    background-color: #d11013; /* Красный LEGO */
+    color: white;
+    padding: 15px 30px;
+    
+    display: flex; /* В РЯД */
+    justify-content: space-between; /* ПО КРАЯМ */
+    align-items: center;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="sub-step">
+                <h3>3. Сетка товаров</h3>
+                <p>Чтобы карточки не стояли столбиком, тоже используем Flex.</p>
+                <div class="code-terminal">
+                    <pre><code>.container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+.products-grid {
+    display: flex;
+    flex-wrap: wrap; /* Если не влезает - перенос на новую строку */
+    gap: 20px;       /* Расстояние между карточками */
+    justify-content: center;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="sub-step">
+                <h3>4. Оформление карточки</h3>
+                <div class="code-terminal">
+                    <pre><code>.card {
+    background: white;
+    width: 220px;
+    padding: 15px;
+    border-radius: 10px; /* Скругление */
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Цветные квадраты вместо фото */
+.image-box { height: 140px; background: #ccc; margin-bottom: 10px; border-radius: 5px; }
+.color-1 { background: #333; }
+
+.price { color: #d11013; font-weight: bold; margin: 10px 0; }
+
+button {
+    background: #ffcf00; /* Желтый */
+    border: none;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover { background: #e6bb00; }</code></pre>
+                </div>
+            </div>
+            
+             <div class="sub-step">
+                <h3>5. Подвал</h3>
+                <div class="code-terminal">
+                    <pre><code>footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto; /* Толкает футер в самый низ */
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="card danger-zone icon-glow">
+            <div class="step-number">!!!</div>
+            <h2>⚠️ Обязательная уникализация</h2>
+            <p class="danger-text">Чтобы работу засчитали, сделай 3 изменения:</p>
+            
+            <ul class="checklist">
+                <li>
+                    <span class="check-icon">🎨</span>
+                    <div>
+                        <strong>Цвет шапки:</strong> В CSS найди <code>.header</code>. 
+                        Замени <code>#d11013</code> (красный) на синий (<code>#0055bf</code>), черный (<code>#222</code>) или зеленый.
+                    </div>
+                </li>
+                <li>
+                    <span class="check-icon">✏️</span>
+                    <div>
+                        <strong>Название:</strong> В HTML замени <code>LEGO MARKET</code> на своё (например, <em>BRICK SHOP</em>).
+                    </div>
+                </li>
+                <li>
+                    <span class="check-icon">➕</span>
+                    <div>
+                        <strong>Товары:</strong> Добавь еще карточек в HTML, чтобы их было больше 3-х.
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card submission-card">
+            <div class="step-number">FINISH</div>
+            <h2>📂 Как сдать работу</h2>
+            <div class="submission-steps">
+                <p>1. Переименуй папку с сайтом в <strong>ФамилияИО_Lego</strong>.</p>
+                <p>2. Скопируй папку в сетевую директорию:</p>
+            </div>
+            <div class="path-terminal">
+                <span class="path-prompt">$ копировать в...</span>
+                <span class="path-value">SDC/2курс/ИСИП-24-2в/РазработкаКода/LEGO sites/</span>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="ambient-glow bottom-glow"></div>
+
+    <footer>
+       
+    </footer>
+
+    <div id="imgModal" class="modal" onclick="closeModal()">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="img01">
+        <div id="caption">Пример готового сайта</div>
+    </div>
+
+    <script>
+        function openModal() {
+            var modal = document.getElementById("imgModal");
+            var img = document.getElementById("myImg");
+            var modalImg = document.getElementById("img01");
+            modal.style.display = "flex";
+            setTimeout(() => { modal.classList.add('show'); }, 10);
+            modalImg.src = img.src;
+        }
+        function closeModal() {
+            var modal = document.getElementById("imgModal");
+            modal.classList.remove('show');
+            setTimeout(() => { modal.style.display = "none"; }, 300);
+        }
+    </script>
+
+</body>
+</html>
